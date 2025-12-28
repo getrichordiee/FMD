@@ -1,0 +1,5 @@
+supplier_name,sku,part_name,qty,price,delivered_at
+TechParts LLC,PS5-FAN-01,PS5 Cooling Fan,5,2400.00,2025-12-20
+TechParts LLC,PS5-HDMI-01,PS5 HDMI Port,20,350.00,2025-12-20
+MobileSpare Inc,IPH-DISP-13,iPhone 13 Display,2,12000.00,2025-12-22
+MobileSpare Inc,IPH-BATT-13,iPhone 13 Battery,10,2500.00,2025-12-22

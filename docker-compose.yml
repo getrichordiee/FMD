@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: sc_user
+      POSTGRES_PASSWORD: sc_pass
+      POSTGRES_DB: sc_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sc_user -d sc_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  warranty:
+    build:
+      context: ./warranty_api
+    ports:
+      - "8001:8001"
+
+  api:
+    build:
+      context: .
+    depends_on:
+      db:
+        condition: service_healthy
+      warranty:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql+psycopg2://sc_user:sc_pass@db:5432/sc_db
+      WARRANTY_API_BASE_URL: http://warranty:8001
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+
+volumes:
+  db_data:
